@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Hoy · Portal Alimerka{% endblock %}
+{% macro var(v) %}{% if v is none %}<span class="field-help">sin referencia</span>{% else %}<span class="{{ 'metric-bad' if v > 10 else 'metric-good' if v < -10 else '' }}">{{ "%+.0f"|format(v) }} %</span>{% endif %}{% endmacro %}
+{% block content %}
+<section class="analytics-page">
+  <div class="section-heading manager-heading">
+    <div>
+      <p class="eyebrow">Analítica</p>
+      <h1>Hoy</h1>
+      <p class="supporting-text">Resumen del {{ r.fecha }} hasta las {{ r.hora }} · comparado con los {{ r.dia_semana }} de las 4 semanas anteriores a la misma hora.</p>
+    </div>
+    <div class="analytics-actions">
+      <a href="/manager/analitica/hoy" class="button button-secondary">Actualizar</a>
+    </div>
+  </div>
+  {% include "manager/_analytics_nav.html" %}
+
+  <div class="analytics-kpis">
+    <div class="analytics-kpi is-highlight">
+      <span>Tickets hoy</span><strong>{{ r.total }}</strong>
+      <small>{{ var(r.variacion) }} frente a lo habitual ({{ "%.0f"|format(r.esperado) }})</small>
+    </div>
+    <div class="analytics-kpi count-open"><span>Abiertos</span><strong>{{ r.abiertos }}</strong><small>sin empezar</small></div>
+    <div class="analytics-kpi count-progress"><span>En progreso</span><strong>{{ r.en_progreso }}</strong><small>en manos del equipo</small></div>
+    <div class="analytics-kpi"><span>Resueltos / cerrados</span><strong>{{ r.resueltos }}</strong><small>de los creados hoy</small></div>
+    <div class="analytics-kpi"><span>Críticos y altos</span><strong>{{ r.criticos + r.altos }}</strong><small>{{ r.criticos }} críticos · {{ r.altos }} altos</small></div>
+    <div class="analytics-kpi"><span>Última hora</span><strong>{{ r.ultima_hora }}</strong><small>tickets en los últimos 60 min</small></div>
+  </div>
+
+  {% if r.total %}
+  <div class="analytics-charts">
+    <figure class="analytics-chart" data-chart="hoy-por-servicio" data-title="Hoy: tickets por servicio">
+      <h2>Tickets por servicio</h2>{{ r.charts.servicio | safe }}
+    </figure>
+    <figure class="analytics-chart" data-chart="hoy-estado-actual" data-title="Hoy: estado actual">
+      <h2>Estado actual</h2>{{ r.charts.estado | safe }}
+    </figure>
+    <figure class="analytics-chart" data-chart="hoy-por-prioridad" data-title="Hoy: distribución por prioridad">
+      <h2>Distribución por prioridad</h2>{{ r.charts.prioridad | safe }}
+    </figure>
+  </div>
+
+  <h2 class="chart-section-title">Por servicio</h2>
+  <div class="content-card" style="padding:0">
+    <div class="manager-table-wrap">
+      <table class="manager-table">
+        <thead><tr><th scope="col">Servicio</th><th scope="col">Hoy</th><th scope="col">Habitual a esta hora</th><th scope="col">Variación</th></tr></thead>
+        <tbody>
+          {% for s in r.servicios %}
+          <tr><th scope="row">{{ s.servicio }}</th><td>{{ s.hoy }}</td><td>{{ "%.1f"|format(s.habitual)|replace(".", ",") }}</td><td>{{ var(s.variacion) }}</td></tr>
+          {% endfor %}
+          <tr class="is-total"><th scope="row">Total</th><td>{{ r.total }}</td><td>{{ "%.1f"|format(r.esperado)|replace(".", ",") }}</td><td>{{ var(r.variacion) }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="content-card empty-state">
+    <p>Todavía no hay tickets hoy.</p>
+    <p class="field-help" style="margin-top:.5rem">A esta hora lo habitual es {{ "%.0f"|format(r.esperado) }}. Pulsa «Actualizar» más tarde.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

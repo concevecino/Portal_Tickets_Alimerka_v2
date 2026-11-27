@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Analítica · Portal Alimerka{% endblock %}
+{% block content %}
+<section class="analytics-page">
+  <div class="section-heading manager-heading">
+    <div>
+      <p class="eyebrow">Analítica</p>
+      <h1>Resumen</h1>
+      <p class="supporting-text">Gráficas generadas con el motor del notebook de Colab · datos ficticios.</p>
+    </div>
+  </div>
+  {% include "manager/_analytics_nav.html" %}
+
+  {% if charts %}
+  <div class="analytics-charts">
+    {% if charts.por_categoria %}<figure class="analytics-chart" data-chart="por-categoria" data-title="Tickets por servicio"><h2>Tickets por servicio</h2>{{ charts.por_categoria | safe }}</figure>{% endif %}
+    {% if charts.por_estado %}<figure class="analytics-chart" data-chart="por-estado" data-title="Estado actual"><h2>Estado actual</h2>{{ charts.por_estado | safe }}</figure>{% endif %}
+    {% if charts.por_prioridad %}<figure class="analytics-chart" data-chart="por-prioridad" data-title="Distribución por prioridad"><h2>Distribución por prioridad</h2>{{ charts.por_prioridad | safe }}</figure>{% endif %}
+    {% if charts.evolucion_diaria %}<figure class="analytics-chart is-wide" data-chart="evolucion-diaria" data-title="Evolución diaria"><h2>Evolución diaria</h2>{{ charts.evolucion_diaria | safe }}</figure>{% endif %}
+    {% if charts.calor_semana_hora %}<figure class="analytics-chart is-wide" data-chart="mapa-calor-dia-hora" data-title="Mapa de calor por día y hora"><h2>Mapa de calor por día y hora</h2>{{ charts.calor_semana_hora | safe }}</figure>{% endif %}
+  </div>
+  {% else %}
+  <div class="content-card empty-state">
+    <p>No hay datos suficientes para generar gráficas.</p>
+    <p class="field-help" style="margin-top:.5rem">Genera historial con el seeder o crea tickets primero.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

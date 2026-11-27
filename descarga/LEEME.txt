@@ -1,0 +1,29 @@
+﻿PORTAL DE TICKETS ALIMERKA 2.1.0
+Simulación con datos ficticios · Windows y macOS
+================================================
+
+Contenido de esta carpeta
+  PortalTicketsAlimerka-2.1.0.zip            el programa
+  PortalTicketsAlimerka-2.1.0.zip.sha256     huella para comprobar la descarga
+  MANUAL_INSTALACION.md                      instalación, opciones y problemas
+  MANUAL_USUARIO.md                          uso del portal
+
+Instalación (solo necesitas Python 3.10 o superior: https://www.python.org/downloads/)
+  1. Descomprime PortalTicketsAlimerka-2.1.0.zip.
+  2. Abre la carpeta PortalTicketsAlimerka y haz doble clic en:
+       Windows: iniciar.bat
+       macOS:   iniciar.command  (la primera vez: clic derecho > Abrir)
+  3. La ventana indica cada paso. Al terminar se abre el navegador y queda un acceso
+     directo "Portal de Tickets Alimerka" en el escritorio para las siguientes veces.
+
+Acceso
+  Manager: manager@alimerka.es / manager123
+  Usuario: usuario@alimerka.es / usuario123
+
+Predicciones sin Colab (ejecutable del notebook)
+  Doble clic en ejecutar_prediccion.bat (Windows) o ejecutar_prediccion.command (macOS).
+
+Comprobar la descarga (opcional)
+  Windows: certutil -hashfile PortalTicketsAlimerka-2.1.0.zip SHA256
+  macOS:   shasum -a 256 PortalTicketsAlimerka-2.1.0.zip
+  Debe coincidir con: da01c481d211a1a3f1d374136537fbfc035d152b3d8c846dfe2fa7bfda18d349

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#003B71">
+  <title>{% block title %}Portal de Tickets · Alimerka{% endblock %}</title>
+  <link rel="icon" href="/static/img/alimerka.ico">
+  <link rel="stylesheet" href="/static/css/alimerka-m3.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  {% set ruta = request.url.path %}
+  {% set es_gestor = (user is defined and user and user.role.value == 'manager') %}
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>Simulación · datos ficticios</span>
+      {% if user is defined and user %}
+      <span class="utility-user">
+        {{ user.full_name }}
+        {% if user.store %}<span class="store-tag" title="Tienda asignada">{{ user.store }}</span>{% endif %}
+        <form action="/logout" method="post" class="utility-logout">
+          <button type="submit" class="utility-button">Cerrar sesión</button>
+        </form>
+      </span>
+      {% endif %}
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="{% if user is defined and user %}{{ '/manager' if es_gestor else '/usuario' }}{% else %}/login{% endif %}" aria-label="Alimerka, Portal de Tickets, inicio">
+        <img class="brand-logo" src="/static/img/alimerka-logo.svg" alt="Alimerka" width="206" height="35">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Portal de Tickets</span>
+      </a>
+      {% if user is defined and user %}
+      <nav class="site-nav" aria-label="Principal">
+        {% if es_gestor %}
+          <a href="/manager" class="{{ 'is-current' if ruta == '/manager' }}">Bandeja</a>
+          <a href="/manager/analitica" class="{{ 'is-current' if ruta.startswith('/manager/analitica') }}">Analítica</a>
+        {% else %}
+          <a href="/usuario" class="{{ 'is-current' if ruta == '/usuario' }}">Mis tickets</a>
+          <a href="/usuario/tickets/nuevo" class="{{ 'is-current' if ruta.startswith('/usuario/tickets/nuevo') }}">Nuevo ticket</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </div>
+    <div class="site-header-stripe" aria-hidden="true"></div>
+  </header>
+
+  <main class="page-shell" id="contenido">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <img class="footer-logo" src="/static/img/alimerka-logo.svg" alt="Alimerka" width="206" height="35">
+      <p>Portal de Tickets · demostración con datos ficticios. No contiene datos reales de ninguna tienda ni de personas.</p>
+    </div>
+  </footer>
+  {% if es_gestor %}
+  <script src="/static/js/graficas.js" defer></script>
+  <div class="bot" data-bot data-api="/manager/asistente/api">
+    <button type="button" class="bot-launcher" data-bot-toggle aria-expanded="false" aria-controls="bot-panel">
+      <span class="bot-launcher-mark" aria-hidden="true">A</span>
+      <span>Asistente de decisiones</span>
+    </button>
+    <section id="bot-panel" class="bot-panel" hidden aria-labelledby="bot-title">
+      <header class="bot-head">
+        <h2 id="bot-title">Asistente de decisiones</h2>
+        <div class="bot-head-actions">
+          <button type="button" class="bot-text" data-bot-clear>Nueva conversación</button>
+          <button type="button" class="bot-text" data-bot-toggle aria-label="Cerrar asistente">Cerrar</button>
+        </div>
+      </header>
+      <div class="bot-log" data-bot-log aria-live="polite"></div>
+      <form class="bot-form" data-bot-form>
+        <label class="visually-hidden" for="bot-input">Escribe tu pregunta</label>
+        <input id="bot-input" name="pregunta" type="text" maxlength="300" autocomplete="off" placeholder="Pregunta sobre carga, personal, prioridades…">
+        <button type="submit" class="bot-send">Enviar</button>
+      </form>
+      <p class="bot-note">Responde con los datos y modelos del portal. No usa servicios externos.</p>
+    </section>
+  </div>
+  <script src="/static/js/asistente.js" defer></script>
+  {% endif %}
+</body>
+</html>

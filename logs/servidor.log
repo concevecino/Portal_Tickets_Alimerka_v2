@@ -1,0 +1,12 @@
+INFO:     Started server process [21764]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+  Ya existe: manager@alimerka.es
+  Ya existe: usuario@alimerka.es
+Listo.
+Datos sintéticos: 17851 tickets (730 días) en 0.4s
+INFO:     127.0.0.1:58046 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54560 - "GET / HTTP/1.1" 307 Temporary Redirect
+INFO:     127.0.0.1:54560 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54560 - "GET /static/css/alimerka-m3.css HTTP/1.1" 304 Not Modified

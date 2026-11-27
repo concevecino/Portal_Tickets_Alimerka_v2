@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Predicciones · Portal Alimerka{% endblock %}
+{% macro n(v, dec=0) %}{% if v is none %}—{% else %}{{ ("{:,.%df}" % dec).format(v).replace(",", "X").replace(".", ",").replace("X", ".") }}{% endif %}{% endmacro %}
+{% block content %}
+<section class="analytics-page">
+  <div class="section-heading manager-heading">
+    <div>
+      <p class="eyebrow">Analítica</p>
+      <h1>Predicciones</h1>
+      <p class="supporting-text">Volumen de tickets previsto por campaña, generado con el motor del notebook de Colab sobre el historial de dos años · datos ficticios.</p>
+    </div>
+  </div>
+  {% include "manager/_analytics_nav.html" %}
+
+  <form method="get" action="/manager/analitica/predicciones" class="forecast-form" aria-label="Configuración de la predicción">
+    <div>
+      <label for="representacion">Representación</label>
+      <select id="representacion" name="representacion">
+        {% for k, v in representations.items() %}<option value="{{ k }}"{% if sel.representacion == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="modelo">Modelo de entrenamiento</label>
+      <select id="modelo" name="modelo">
+        {% for k, v in models.items() %}<option value="{{ k }}"{% if sel.modelo == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="campana">Campaña</label>
+      <select id="campana" name="campana">
+        {% for k, v in campaigns.items() %}<option value="{{ k }}"{% if sel.campana == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="button button-primary">Generar predicción</button>
+  </form>
+
+  <div class="analytics-actions colab-actions">
+    <a class="button button-secondary" href="/manager/analitica/predicciones/notebook.ipynb?campana={{ sel.campana }}&modelo={{ sel.modelo }}&representacion={{ sel.representacion }}">Descargar notebook para Colab</a>
+    <a class="button button-secondary" href="/manager/analitica/predicciones/ejecutable.py?campana={{ sel.campana }}&modelo={{ sel.modelo }}&representacion={{ sel.representacion }}">Descargar ejecutable (.py)</a>
+    <a class="button button-secondary" href="/manager/analitica/predicciones/serie.csv">Descargar serie (CSV)</a>
+    <p class="field-help">Notebook: ábrelo en <strong>colab.research.google.com → Subir</strong>. Ejecutable: la misma predicción sin Colab, con <code>python prediccion_campanas.py</code> o con doble clic en <code>ejecutar_prediccion</code> desde la carpeta del portal; guarda gráficas, tablas e informe HTML. Ambos traen esta configuración y el mismo motor.</p>
+  </div>
+
+  {% if result is none %}
+  <p class="field-help">La predicción no se calcula al abrir la página. Elige la configuración y pulsa «Generar predicción»: el modelo se entrena con el historial hasta ayer y se valida con los últimos 90 días.</p>
+
+  {% elif result.status != 'ok' %}
+  <div class="model-status model-status-limited" role="status"><h2>Sin predicción</h2><p>{{ result.message }}</p></div>
+
+  {% else %}
+  {% set t = result.totals %}
+  {% set v = result.validation %}
+  <h2 class="chart-section-title">{{ campaigns[result.campaign] }} · {{ result.start.strftime('%d/%m/%Y') }} – {{ result.end.strftime('%d/%m/%Y') }}</h2>
+
+  <div class="analytics-kpis">
+    <div class="analytics-kpi"><span>Real acumulado</span><strong>{{ n(t.real_acc) }}</strong><small>{{ t.days - t.days_left }} de {{ t.days }} días transcurridos</small></div>
+    <div class="analytics-kpi"><span>Previsto restante</span><strong>{{ n(t.pred_rest) }}</strong><small>{{ t.days_left }} días por delante</small></div>
+    <div class="analytics-kpi is-highlight"><span>Cierre previsto</span><strong>{{ n(t.closing) }}</strong><small>tickets en la campaña</small></div>
+    <div class="analytics-kpi"><span>Año anterior</span><strong>{{ n(t.prev_total) }}</strong>
+      <small>{% if t.variation is not none %}<span class="{{ 'metric-bad' if t.variation > 0 else 'metric-good' }}">{{ "%+.1f"|format(t.variation) }} %</span> previsto frente a {{ result.prev_start.year }}{% else %}sin datos del año anterior{% endif %}</small></div>
+  </div>
+
+  {% if result.chart %}
+  <figure class="analytics-chart is-wide" data-chart="prediccion-{{ result.campaign }}-{{ result.model }}-{{ result.representation }}" data-title="Predicción {{ campaigns[result.campaign] }}">{{ result.chart | safe }}</figure>
+  {% endif %}
+
+  <div class="model-status {{ 'model-status-ready' if v.beats_baseline else 'model-status-limited' }}">
+    <h2>Modelo: {{ models[result.model] }}</h2>
+    <p class="field-help">Entrenado con {{ v.train_days }} días y validado fuera de muestra del {{ v.test_from.strftime('%d/%m/%Y') }} al {{ v.test_to.strftime('%d/%m/%Y') }}.</p>
+    <div class="table-wrap" style="margin-top:.75rem">
+      <table class="manager-table">
+        <thead><tr><th scope="col">Validación (últimos 90 días)</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{{ models[result.model] }}</th><td>{{ n(v.model.mae, 2) }}</td><td>{{ n(v.model.rmse, 2) }}</td></tr>
+          <tr><th scope="row">Baseline ingenuo estacional</th><td>{{ n(v.baseline.mae, 2) }}</td><td>{{ n(v.baseline.rmse, 2) }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="model-metric">{% if result.model == 'ingenuo' %}Este modelo es el propio baseline de referencia.{% elif v.beats_baseline %}Mejora al baseline en un {{ "%.0f"|format((1 - v.model.mae / v.baseline.mae) * 100) }} % de error medio.{% else %}No mejora al baseline: usa la predicción con cautela.{% endif %}</p>
+    {% set c = result.confusion %}
+    {% if result.confusion_chart %}
+    <div class="confusion-block">
+      <figure class="analytics-chart" data-chart="matriz-confusion-{{ result.model }}" data-title="Matriz de confusión">{{ result.confusion_chart | safe }}</figure>
+      <div>
+        <h3>Matriz de confusión por nivel de demanda</h3>
+        <p class="field-help">Cada día de validación se clasifica según los percentiles del historial de entrenamiento: <strong>Baja</strong> (&lt; P25), <strong>Normal</strong> (P25–P75), <strong>Alta</strong> (P75–P90) y <strong>Pico</strong> (&gt; P90). Las filas son el nivel real y las columnas el previsto; la diagonal son los aciertos.</p>
+        <dl class="quarter-summary">
+          <div class="is-highlight"><dt>Acierto del modelo</dt><dd>{{ "%.0f"|format(c.accuracy * 100) }} %</dd></div>
+          <div><dt>Acierto del baseline</dt><dd>{{ "%.0f"|format(c.baseline_accuracy * 100) }} %</dd></div>
+          <div><dt>Acierto ±1 nivel</dt><dd>{{ "%.0f"|format(c.adjacent * 100) }} %</dd></div>
+        </dl>
+      </div>
+    </div>
+    {% endif %}
+    <p class="field-help" style="margin-top:.5rem">Métricas de diagnóstico con datos sintéticos, no garantía de precisión en producción. Los modelos de árboles no extrapolan la tendencia más allá del historial.</p>
+  </div>
+
+  <h2 class="chart-section-title">Día a día</h2>
+  <div class="content-card" style="padding:0">
+    <div class="manager-table-wrap">
+      <table class="manager-table">
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Real</th><th scope="col">Predicción</th><th scope="col">Año anterior</th><th scope="col">Diferencia</th></tr></thead>
+        <tbody>
+          {% for r in result.rows %}
+          {% set actual = r.real if r.real is not none else r.pred %}
+          <tr class="{{ 'is-future' if r.future }}">
+            <th scope="row">{{ ['lun','mar','mié','jue','vie','sáb','dom'][r.date.weekday()] }} {{ r.date.strftime('%d/%m/%Y') }}</th>
+            <td>{{ n(r.real) }}</td>
+            <td>{{ n(r.pred, 1) }}</td>
+            <td>{{ n(r.prev) }}{% if r.prev_date %} <small>{{ r.prev_date.strftime('%d/%m/%Y') }}</small>{% endif %}</td>
+            <td>{% if actual is not none and r.prev %}{{ "%+.0f"|format(actual - r.prev) }}{% else %}—{% endif %}</td>
+          </tr>
+          {% endfor %}
+          <tr class="is-total"><th scope="row">Total</th><td>{{ n(t.real_acc) }}</td><td>{{ n(t.pred_rest, 1) }}</td><td>{{ n(t.prev_total) }}</td><td>{% if t.prev_total %}{{ "%+.0f"|format(t.closing - t.prev_total) }}{% else %}—{% endif %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

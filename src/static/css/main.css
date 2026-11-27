@@ -1,0 +1,138 @@
+/* Portal de Tickets Alimerka — diseño limpio Material-inspired */
+:root {
+  --primary: #003B71;
+  --primary-light: #E8F0F7;
+  --accent: #0066CC;
+  --surface: #FAFAFA;
+  --surface-alt: #F3F4F6;
+  --border: #E0E0E0;
+  --text: #1A1C1E;
+  --text-secondary: #49454F;
+  --success: #2E7D32;
+  --warning: #F57C00;
+  --error: #C62828;
+  --radius: 12px;
+  --shadow: 0 1px 4px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--surface-alt);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.site-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 56px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+.brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: .5rem; }
+.brand-sub { font-weight: 300; opacity: .8; font-size: .85rem; }
+.site-nav { display: flex; gap: 1rem; margin-left: auto; }
+.site-nav a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .9rem; padding: .3rem .6rem; border-radius: 6px; }
+.site-nav a:hover, .site-nav a.active { background: rgba(255,255,255,.15); color: #fff; }
+.site-nav .btn-logout { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); cursor: pointer; font: inherit; border-radius: 6px; }
+
+/* ── Layout ── */
+.page { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; flex: 1; }
+.page-title { font-size: 1.4rem; font-weight: 700; color: var(--primary); margin-bottom: 1.5rem; }
+.page-subtitle { font-size: .85rem; color: var(--text-secondary); margin-top: .25rem; }
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.card-title { font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 1rem; }
+
+/* ── Formularios ── */
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: .85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: .4rem; }
+.form-control {
+  width: 100%; padding: .6rem .9rem;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font: inherit; font-size: .95rem; color: var(--text);
+  background: #fff; transition: border-color .15s;
+}
+.form-control:focus { outline: none; border-color: var(--accent); }
+textarea.form-control { resize: vertical; min-height: 80px; }
+
+/* ── Botones ── */
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .55rem 1.2rem; border-radius: 8px; border: none;
+  font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer;
+  text-decoration: none; transition: opacity .15s;
+}
+.btn:hover { opacity: .88; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-secondary { background: var(--primary-light); color: var(--primary); }
+.btn-sm { padding: .3rem .7rem; font-size: .8rem; }
+.btn-danger { background: #FFEBEE; color: var(--error); }
+
+/* ── Tabla ── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { background: var(--primary-light); color: var(--primary); font-weight: 600; padding: .7rem 1rem; text-align: left; }
+td { padding: .65rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface-alt); }
+
+/* ── Badges ── */
+.badge {
+  display: inline-block; padding: .15rem .6rem; border-radius: 20px;
+  font-size: .78rem; font-weight: 500;
+}
+.badge-abierto     { background: #FFF3E0; color: var(--warning); }
+.badge-en_progreso { background: #E3F2FD; color: var(--accent); }
+.badge-resuelto    { background: #E8F5E9; color: var(--success); }
+.badge-cerrado     { background: #ECEFF1; color: #546E7A; }
+.badge-critica     { background: #FFEBEE; color: var(--error); }
+.badge-alta        { background: #FFF3E0; color: var(--warning); }
+.badge-media       { background: #E3F2FD; color: var(--accent); }
+.badge-baja        { background: #E8F5E9; color: var(--success); }
+
+/* ── Stats ── */
+.stats-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.stat-card { flex: 1; min-width: 120px; background: #fff; border-radius: var(--radius); padding: 1.2rem 1.5rem; box-shadow: var(--shadow); }
+.stat-value { font-size: 2rem; font-weight: 700; color: var(--primary); }
+.stat-label { font-size: .8rem; color: var(--text-secondary); margin-top: .15rem; }
+
+/* ── Analítica: gráficas ── */
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.chart-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem; }
+.chart-card svg { max-width: 100%; height: auto; display: block; }
+
+/* ── Login ── */
+.login-wrap { max-width: 400px; margin: 10vh auto; }
+.login-logo { text-align: center; margin-bottom: 1.5rem; }
+.login-logo-text { font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+.alert-error { background: #FFEBEE; color: var(--error); padding: .7rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: .9rem; }
+
+/* ── Utility ── */
+.utility-bar { background: var(--primary-light); border-bottom: 1px solid var(--border); font-size: .78rem; color: var(--text-secondary); padding: .2rem 1.5rem; display: flex; justify-content: space-between; }
+.empty-state { text-align: center; padding: 3rem; color: var(--text-secondary); }
+.empty-state-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+
+@media (max-width: 600px) {
+  .charts-grid { grid-template-columns: 1fr; }
+  .stats-row { flex-direction: column; }
+}
+
+/* Etiqueta de tienda en la barra superior */
+.utility-user { display: inline-flex; align-items: center; gap: .5rem; }
+.store-tag { background: #fff; color: var(--primary); border: 1px solid #C5D6E8; border-radius: 999px; padding: 0 .55rem; font-size: .72rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }

@@ -1,0 +1,5 @@
+<nav class="analytics-tabs" aria-label="Pantallas de analítica">
+  <a class="analytics-tab{% if active_page == 'resumen' %} is-active{% endif %}" href="/manager/analitica"{% if active_page == 'resumen' %} aria-current="page"{% endif %}>Resumen</a>
+  <a class="analytics-tab{% if active_page == 'hoy' %} is-active{% endif %}" href="/manager/analitica/hoy"{% if active_page == 'hoy' %} aria-current="page"{% endif %}>Hoy</a>
+  <a class="analytics-tab{% if active_page == 'predicciones' %} is-active{% endif %}" href="/manager/analitica/predicciones"{% if active_page == 'predicciones' %} aria-current="page"{% endif %}>Predicciones</a>
+</nav>

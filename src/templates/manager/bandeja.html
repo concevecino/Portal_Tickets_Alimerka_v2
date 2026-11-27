@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Bandeja · Portal Alimerka{% endblock %}
+{% block content %}
+<div class="section-heading manager-heading">
+  <div>
+    <p class="eyebrow">Espacio del manager</p>
+    <h1>Bandeja de tickets</h1>
+    <p class="supporting-text">Gestión y seguimiento de todas las incidencias.</p>
+  </div>
+  <div class="manager-actions">
+    <a href="/manager/analitica" class="button button-secondary">Ver analítica</a>
+    <a href="/usuario/tickets/nuevo" class="button button-primary">+ Nuevo ticket</a>
+  </div>
+</div>
+
+<div class="manager-counts">
+  <div class="count-card"><span>Total tickets</span><strong>{{ "{:,}".format(stats.total).replace(",", ".") }}</strong></div>
+  <div class="count-card count-open"><span>Abiertos</span><strong>{{ stats.abiertos }}</strong></div>
+  <div class="count-card count-progress"><span>En progreso</span><strong>{{ stats.en_progreso }}</strong></div>
+  <div class="count-card"><span>Resueltos / cerrados</span><strong>{{ "{:,}".format(stats.cerrados).replace(",", ".") }}</strong></div>
+</div>
+
+{% if tickets %}
+{% if stats.total > tickets|length %}
+<p class="field-help">Mostrando los {{ tickets|length }} tickets más recientes de {{ "{:,}".format(stats.total).replace(",", ".") }}.</p>
+{% endif %}
+<div class="content-card" style="padding:0">
+  <div class="manager-table-wrap">
+    <table class="manager-table">
+      <thead>
+        <tr>
+          <th scope="col">Código</th><th scope="col">Título</th><th scope="col">Servicio</th>
+          <th scope="col">Prioridad</th><th scope="col">Estado</th><th scope="col">Fecha</th><th scope="col">Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+        <tr>
+          <td><span class="ticket-code">{{ t.code }}</span></td>
+          <td><span class="table-title">{{ t.title }}</span></td>
+          <td>{{ t.category.value }}</td>
+          <td><span class="priority-chip priority-{{ t.priority.value }}">{{ t.priority.value }}</span></td>
+          <td><span class="status-chip status-{{ t.status.value }}">{{ t.status.value.replace('_',' ') }}</span></td>
+          <td>{{ t.created_at.strftime('%d/%m/%Y') }}</td>
+          <td>
+            <form method="post" action="/manager/tickets/{{ t.id }}/estado" class="inline-status-form">
+              <label class="visually-hidden" for="estado-{{ t.id }}">Estado de {{ t.code }}</label>
+              <select id="estado-{{ t.id }}" name="nuevo_estado">
+                {% for s in ['abierto','en_progreso','resuelto','cerrado'] %}
+                <option value="{{ s }}" {{ 'selected' if t.status.value == s }}>{{ s.replace('_',' ') }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="button button-secondary" aria-label="Guardar estado de {{ t.code }}">✓</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="content-card empty-state"><p>No hay tickets todavía.</p></div>
+{% endif %}
+{% endblock %}

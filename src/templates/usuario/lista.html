@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Mis tickets · Portal Alimerka{% endblock %}
+{% block content %}
+<div class="section-heading manager-heading">
+  <div>
+    <p class="eyebrow">Mi espacio</p>
+    <h1>Mis tickets</h1>
+    <p class="supporting-text">Todos los tickets que has creado.</p>
+  </div>
+  <div class="manager-actions">
+    <a href="/usuario/tickets/nuevo" class="button button-primary">+ Nuevo ticket</a>
+  </div>
+</div>
+
+{% if tickets %}
+<div class="content-card" style="padding:0">
+  <div class="manager-table-wrap">
+    <table class="manager-table">
+      <thead>
+        <tr><th scope="col">Código</th><th scope="col">Título</th><th scope="col">Servicio</th><th scope="col">Prioridad</th><th scope="col">Estado</th><th scope="col">Fecha</th></tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+        <tr>
+          <td><span class="ticket-code">{{ t.code }}</span></td>
+          <td><span class="table-title">{{ t.title }}</span></td>
+          <td>{{ t.category.value }}</td>
+          <td><span class="priority-chip priority-{{ t.priority.value }}">{{ t.priority.value }}</span></td>
+          <td><span class="status-chip status-{{ t.status.value }}">{{ t.status.value.replace('_',' ') }}</span></td>
+          <td>{{ t.created_at.strftime('%d/%m/%Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="content-card empty-state">
+  <p>Todavía no has creado ningún ticket.</p>
+  <p style="margin-top:1rem"><a href="/usuario/tickets/nuevo" class="button button-primary">Crear el primero</a></p>
+</div>
+{% endif %}
+{% endblock %}

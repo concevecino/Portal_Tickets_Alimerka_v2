@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Acceso · Portal de Tickets Alimerka{% endblock %}
+{% block content %}
+<section class="auth-card" aria-labelledby="login-title">
+  <p class="eyebrow">Portal de Tickets</p>
+  <h1 id="login-title">Iniciar sesión</h1>
+  <p class="supporting-text">Simulación con datos ficticios.</p>
+  {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/login" class="form-stack">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required autofocus placeholder="usuario@alimerka.es" autocomplete="username">
+    <label for="password">Contraseña</label>
+    <input id="password" name="password" type="password" required autocomplete="current-password">
+    <div class="form-actions">
+      <button type="submit" class="button button-primary">Entrar</button>
+    </div>
+  </form>
+  <p class="field-help" style="margin-top:1.25rem">
+    Acceso demo: <strong>manager@alimerka.es</strong> / <strong>manager123</strong><br>
+    Usuario: <strong>usuario@alimerka.es</strong> / <strong>usuario123</strong>
+  </p>
+</section>
+{% endblock %}

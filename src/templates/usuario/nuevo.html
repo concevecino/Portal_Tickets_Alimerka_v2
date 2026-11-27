@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Nuevo ticket · Portal Alimerka{% endblock %}
+{% block content %}
+<section class="content-card form-card" aria-labelledby="nuevo-title">
+  <p class="eyebrow">Nueva incidencia</p>
+  <h1 id="nuevo-title">Nuevo ticket</h1>
+  <form method="post" action="/usuario/tickets/nuevo" class="form-stack">
+    <label for="title">Título *</label>
+    <input id="title" name="title" type="text" required maxlength="200" placeholder="Describe brevemente el problema">
+    <label for="description">Descripción</label>
+    <textarea id="description" name="description" rows="4" placeholder="Detalles adicionales, pasos para reproducir…"></textarea>
+    <div class="form-two-cols">
+      <div class="form-stack">
+        <label for="category">Servicio *</label>
+        <select id="category" name="category" required>
+          {% for c in categories %}<option value="{{ c.value }}">{{ c.value }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-stack">
+        <label for="priority">Prioridad</label>
+        <select id="priority" name="priority">
+          {% for p in priorities %}<option value="{{ p.value }}" {{ 'selected' if p.value == 'media' }}>{{ p.value }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a href="/usuario" class="button button-secondary">Cancelar</a>
+      <button type="submit" class="button button-primary">Crear ticket</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
