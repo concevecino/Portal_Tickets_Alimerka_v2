@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Tickets Alimerka</title>
+<style>
+  :root { --verde:#00833e; --gris:#f4f6f5; --texto:#1c2b24; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--texto); background:var(--gris); line-height:1.55; }
+  header { background:var(--verde); color:#fff; padding:3rem 1.5rem; text-align:center; }
+  header h1 { margin:0 0 .5rem; font-size:2rem; }
+  header p { margin:0; opacity:.92; }
+  main { max-width:760px; margin:0 auto; padding:2rem 1.25rem 3rem; }
+  section { background:#fff; border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  h2 { margin-top:0; font-size:1.2rem; color:var(--verde); }
+  a.btn { display:inline-block; background:var(--verde); color:#fff; padding:.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; }
+  a.btn:hover { filter:brightness(1.1); }
+  a { color:var(--verde); }
+  table { border-collapse:collapse; width:100%; }
+  td, th { text-align:left; padding:.4rem .5rem; border-bottom:1px solid #e3e8e5; }
+  code { background:var(--gris); padding:.1rem .35rem; border-radius:4px; word-break:break-all; }
+  footer { text-align:center; font-size:.85rem; color:#667; padding-bottom:2rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Portal de Tickets Alimerka</h1>
+  <p>Gestión de incidencias, analítica y predicción de demanda · Demo técnica con datos ficticios</p>
+</header>
+<main>
+  <section>
+    <h2>Descargar</h2>
+    <p>Versión <strong>2.1.0</strong> para Windows y macOS. Solo necesitas
+       <a href="https://www.python.org/downloads/">Python 3.10 o superior</a>.</p>
+    <p><a class="btn" href="descarga/PortalTicketsAlimerka-2.1.0.zip">Descargar PortalTicketsAlimerka-2.1.0.zip</a></p>
+    <p>Comprobación opcional (SHA-256):<br>
+       <code>da01c481d211a1a3f1d374136537fbfc035d152b3d8c846dfe2fa7bfda18d349</code></p>
+  </section>
+  <section>
+    <h2>Instalación en 3 pasos</h2>
+    <ol>
+      <li>Descomprime el archivo ZIP.</li>
+      <li>Haz doble clic en <code>iniciar.bat</code> (Windows) o <code>iniciar.command</code> (macOS).</li>
+      <li>Al terminar se abre el navegador y queda un acceso directo en el escritorio.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Accesos demo</h2>
+    <table>
+      <tr><th>Rol</th><th>Email</th><th>Contraseña</th></tr>
+      <tr><td>Manager</td><td>manager@alimerka.es</td><td>manager123</td></tr>
+      <tr><td>Usuario</td><td>usuario@alimerka.es</td><td>usuario123</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>Documentación</h2>
+    <ul>
+      <li><a href="descarga/LEEME.txt">LEEME</a></li>
+      <li><a href="https://github.com/concevecino/Portal_Tickets_Alimerka_v2/blob/main/docs/manuales/MANUAL_INSTALACION.md">Manual de instalación</a></li>
+      <li><a href="https://github.com/concevecino/Portal_Tickets_Alimerka_v2/blob/main/docs/manuales/MANUAL_USUARIO.md">Manual de usuario</a></li>
+      <li><a href="https://github.com/concevecino/Portal_Tickets_Alimerka_v2">Código fuente en GitHub</a></li>
+    </ul>
+  </section>
+</main>
+<footer>Datos ficticios. No contiene información real de ninguna tienda ni persona.</footer>
+</body>
+</html>

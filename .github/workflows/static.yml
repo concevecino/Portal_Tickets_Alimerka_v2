@@ -33,11 +33,17 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Preparar sitio (solo contenido público)
+        run: |
+          mkdir -p _site/descarga
+          cp -r site/. _site/
+          cp descarga/* _site/descarga/
+          touch _site/.nojekyll
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          # Solo la carpeta preparada: nunca el repositorio entero (.env, portal.db, etc.)
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
